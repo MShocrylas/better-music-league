@@ -1,0 +1,17 @@
+package views
+
+templ textInput(inputType, name, value string, fieldErrors map[string]string, required bool) {
+	{{ msg, hasErr := fieldErrors[name] }}
+	<input
+		type={ inputType }
+		name={ name }
+		value={ value }
+		required?={ required }
+		if hasErr {
+			aria-invalid="true"
+		}
+	/>
+	if hasErr {
+		<small>{ msg }</small>
+	}
+}
